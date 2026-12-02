@@ -3,5 +3,5 @@ use anchor_lang::prelude::*;
 #[account]
 #[derive(InitSpace)]
 pub struct UserState {
-    // TODO: add the fields this account needs.
+    pub stake_count: u64,
 }
