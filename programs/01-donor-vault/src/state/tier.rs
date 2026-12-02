@@ -11,10 +11,23 @@ pub enum Tier {
     Platinum,
 }
 
+const SILVER_THRESHOLD: u64 = 100_000_000; // 0.1 SOL
+const GOLD_THRESHOLD: u64 = 1_000_000_000; // 1 SOL
+const PLATINUM_THRESHOLD: u64 = 10_000_000_000; // 10 SOL
+
 impl Tier {
-    // TODO: map a cumulative total (in lamports) to a tier. The boundaries are
-    // in TASK.md — mind which edges are inclusive vs exclusive.
-    pub fn from_total(_total: u64) -> Self {
-        todo!()
+    /// Map a cumulative total (in lamports) to a loyalty tier.
+    pub fn from_total(total: u64) -> Self {
+        if total == 0 {
+            Tier::None
+        } else if total < SILVER_THRESHOLD {
+            Tier::Bronze
+        } else if total < GOLD_THRESHOLD {
+            Tier::Silver
+        } else if total < PLATINUM_THRESHOLD {
+            Tier::Gold
+        } else {
+            Tier::Platinum
+        }
     }
 }
