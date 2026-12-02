@@ -66,6 +66,7 @@ pub fn donate(ctx: Context<Donate>, amount: u64, message: String) -> Result<()> 
     donation.timestamp = clock.unix_timestamp;
 
     let donor_record = &mut ctx.accounts.donor_record;
+    donor_record.donor = ctx.accounts.donor.key();
     if donor_record.donation_count == 0 {
         ctx.accounts.vault.unique_donor_count = ctx
             .accounts
